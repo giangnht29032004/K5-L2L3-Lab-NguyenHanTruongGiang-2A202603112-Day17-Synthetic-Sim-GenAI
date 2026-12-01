@@ -53,7 +53,7 @@ Nhóm có 5 ảnh và 17 box, gồm 7 person, 5 car và 5 bus. Các ảnh thể 
 
 ### G2 – Đêm mưa, người băng qua đường
 
-Nhóm có 5 ảnh và chỉ 3 box: 1 person và 2 car, không có bus. Điểm mạnh là ánh đèn đô thị và mặt đường ướt tạo được cảm giác ban đêm sau mưa. Điểm yếu là nhiều ảnh tập trung vào phản chiếu ánh sáng, bị nhòe/loá và không thể hiện rõ người đi bộ đang băng qua đường. Box `person` trong `g2_01.png` cần kiểm tra lại vì vùng được khoanh có hình dạng giống vật thể/cột nền hơn là người; không nên mặc định box này đúng chỉ vì đã có trong XML. Đây là nhóm chưa đáp ứng tốt mục tiêu nhận diện người qua đường.
+Nhóm có 5 ảnh và chỉ 3 box: 1 person và 2 car, không có bus. Điểm mạnh là ánh đèn đô thị và mặt đường ướt tạo được cảm giác ban đêm sau mưa. Điểm yếu là nhiều ảnh tập trung vào phản chiếu ánh sáng, bị nhòe/loá và không thể hiện rõ người đi bộ đang băng qua đường. `g2_00.png` còn có một xe buýt ở phía trái nhưng XML không có box bus, nên đây là dấu hiệu bỏ sót đối tượng. Box `person` trong `g2_01.png` bao một vùng tối thẳng đứng cạnh mép trái, không có hình dáng người rõ ràng; nhiều khả năng là false positive và cần xóa hoặc sửa sau khi kiểm tra ảnh gốc. `g2_02.png` chỉ có một xe nhỏ ở xa. `g2_03.png` và `g2_04.png` không có box; ảnh chủ yếu thể hiện mặt đường ướt/xe hai bánh, không thấy rõ đối tượng thuộc ba lớp mục tiêu. Đây là nhóm chưa đáp ứng tốt mục tiêu nhận diện người qua đường.
 
 ### G3 – Ngõ hẹp ban ngày
 
@@ -61,11 +61,11 @@ Nhóm có 5 ảnh và 19 box, gồm 11 person và 8 car. Các ảnh thể hiện
 
 ### G4 – Sương mù hoặc ngược sáng
 
-Nhóm có 5 ảnh và 6 box, gồm 1 person, 3 car và 2 bus. Các ảnh thể hiện đường có sương mù, tầm nhìn giảm và một số phương tiện ở xa. Tuy nhiên, mật độ đối tượng khá thấp: `g4_00.png` không có đối tượng thuộc taxonomy; `g4_01.png` chỉ có một xe nhỏ ở xa. `g4_04.png` có bus bị cắt ở mép phải ảnh, cần giữ thuộc tính truncated phù hợp. Nhóm có giá trị bổ sung điều kiện tầm nhìn kém nhưng chưa đa dạng về số lượng đối tượng.
+Nhóm có 5 ảnh và 6 box, gồm 1 person, 3 car và 2 bus. Các ảnh thể hiện đường có sương mù, tầm nhìn giảm và một số phương tiện ở xa. Tuy nhiên, mật độ đối tượng khá thấp: `g4_00.png` không có đối tượng thuộc taxonomy; `g4_01.png` chỉ có một xe nhỏ ở xa với box rất nhỏ; `g4_02.png` có một xe con rõ, một xe nhỏ và một xe buýt ở mép trái; `g4_03.png` gán người điều khiển xe máy vào lớp `person` theo taxonomy của bài. `g4_04.png` có box `bus` bao một xe van/minibus ở mép phải; cần xác minh loại phương tiện, vì nếu đó là van thì nên gán `car` theo quy ước lớp của bài, không nên giữ `bus` chỉ vì xe có dáng hộp. Nhóm có giá trị bổ sung điều kiện tầm nhìn kém nhưng chưa đa dạng về số lượng đối tượng.
 
 ### G5 – Đường phố đông đúc giờ tan tầm
 
-Nhóm có 5 ảnh và 87 box, gồm 16 person và 71 car; đây là nhóm có mật độ box cao nhất. Ảnh thể hiện đường phố đông, nhiều phương tiện và người tham gia giao thông. Tuy nhiên, nhiều đối tượng ở xa có kích thước nhỏ, nằm sát nhau hoặc bị che khuất; vì vậy nguy cơ bỏ sót, box chồng lấn hoặc box không ôm đúng một instance cao hơn các nhóm khác. Không có box bus trong nhóm dù prompt mẫu có nhắc đến bus, nên cần kiểm tra lại ảnh và xác nhận không có xe buýt nhìn thấy rõ bị bỏ nhãn. Một số box person ở `g5_03.png` có chiều rộng dưới 20 pixel, cần rà soát riêng.
+Nhóm có 5 ảnh và 87 box, gồm 16 person và 71 car; đây là nhóm có mật độ box cao nhất. Ảnh thể hiện đường phố đông, nhiều phương tiện và người tham gia giao thông. Tuy nhiên, nhiều đối tượng ở xa có kích thước nhỏ, nằm sát nhau hoặc bị che khuất; vì vậy nguy cơ bỏ sót, box chồng lấn hoặc box không ôm đúng một instance cao hơn các nhóm khác. Không có box bus trong nhóm dù prompt mẫu có nhắc đến bus; khi rà ảnh chưa thấy xe buýt rõ ràng tương ứng trong các khung hình, nhưng cần kiểm tra lại các phương tiện lớn ở xa để tránh bỏ sót. Có 3 box `person` ở `g5_03.png` có chiều rộng dưới 20 pixel; thêm 1 box person hẹp ở `g3_02.png`, nên phóng to kiểm tra riêng.
 
 ## 4. Lỗi và điểm cần rà soát trong ảnh/nhãn AI
 
@@ -73,7 +73,7 @@ Nhóm có 5 ảnh và 87 box, gồm 16 person và 71 car; đây là nhóm có m�
 2. **Độ nhòe và loá sáng:** một số ảnh G2 có vùng sáng lớn, phản chiếu mạnh và chi tiết đối tượng không rõ, làm việc đặt box khó chính xác.
 3. **Mất cân bằng lớp:** toàn bộ XML có 89 car, 36 person nhưng chỉ 7 bus. G5 đóng góp 71/89 box car, trong khi G2 không có bus và G3/G5 cũng không có bus được gán nhãn.
 4. **Đối tượng nhỏ hoặc ở xa:** có 4 box có chiều rộng dưới 20 pixel, gồm một person ở G3 và ba person ở G5; nên phóng to kiểm tra trước khi chốt.
-5. **Nghi vấn nhãn sai:** box person ở `g2_01.png` có dấu hiệu bao nhầm vật thể nền. Cần mở ảnh gốc, xác minh rồi sửa hoặc xóa box nếu không phải người.
+5. **Nghi vấn nhãn sai/bỏ sót:** box person ở `g2_01.png` có dấu hiệu bao nhầm vùng tối/vật thể nền; `g2_00.png` có xe buýt nhìn thấy ở bên trái nhưng chưa được gán box bus; `g4_04.png` cần xác minh box bus có thực sự là xe buýt hay là xe van.
 6. **Che khuất/cắt mép ảnh:** XML có 5 box bật `occluded` và 8 box bật `truncated`. Cần đối chiếu từng trường hợp với ảnh gốc để bảo đảm thuộc tính phản ánh đúng tình trạng nhìn thấy.
 
 Các nhận xét trên là kết quả rà soát file ảnh và XML được cung cấp. Báo cáo không tự sửa hoặc xóa các box đang có; các trường hợp nghi vấn được ghi rõ để người gán nhãn xác nhận.
@@ -95,7 +95,7 @@ Các nhận xét trên là kết quả rà soát file ảnh và XML được cun
 Đã tạo được 25 ảnh AI theo 5 nhóm G1–G5, mỗi nhóm có 5 ảnh, và gán 132 bounding box cho ba lớp `person`, `car`, `bus`. File `ai_images/boxes.xml` có đủ 25 ảnh và vượt qua bước rà soát cấu trúc, tên ảnh, kích thước và giới hạn tọa độ.
 
 Trước khi sử dụng bộ nhãn làm dữ liệu huấn luyện, cần ưu tiên:
-- Kiểm tra và xử lý box person nghi nhầm trong `g2_01.png`.
+- Kiểm tra và xử lý box person nghi nhầm trong `g2_01.png`; bổ sung box bus bị thiếu trong `g2_00.png` nếu xác nhận xe ở bên trái thuộc lớp bus.
 - Cân nhắc sinh lại/bổ sung G2 với người đi bộ nhìn rõ đang qua đường trong mưa; tránh chỉ tạo mặt đường phản chiếu.
 - Bổ sung ảnh có bus nhìn rõ cho các nhóm còn thiếu, đặc biệt G2, G3 và G5 nếu phù hợp kịch bản.
 - Rà lại box của đối tượng nhỏ/xa trong G3 và G5, đồng thời kiểm tra các box bị cắt mép và thuộc tính `occluded`/`truncated`.
